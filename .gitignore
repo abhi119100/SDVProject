@@ -4,6 +4,11 @@ node_modules/
 # Build output
 dist/
 
+# Recovered source snapshots and reproducible local analysis outputs
+data/raw/
+data/output/
+__pycache__/
+
 # OS files
 Thumbs.db
 .DS_Store
