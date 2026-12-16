@@ -54,4 +54,8 @@ Outputs are under `data/output/2024-25/`:
 | `salary_source_rows.csv` | Full source salary coverage, retaining repeated rows |
 | `valuation_baseline.csv` | Eligible players with expected PER and efficiency surplus |
 
-GitHub Actions runs the pinned rebuild, reconciliation tests, and frontend build on PRs to `main`. Only a push to `main` can deploy Pages after both jobs pass. The existing React and Tableau presentation still uses its legacy data; reconnecting views to these exports and updating their claims is separate from this data repair.
+Run `python scripts/export_reference.py` after rebuilding the season to refresh the React comparison data and produce `tableau_performance.csv` and `tableau_performance.twb` in the output directory. The new workbook copy points to the repaired player-season CSV on the machine that ran the export. Regenerate it after moving the checkout. Use `Stint_Teams` to see all teams for a traded player. The performance export includes the original worksheet fields and omits player salaries.
+
+For a local Tableau valuation view, connect to `valuation_baseline.csv` and plot `Salary_Millions` against `PER` or `Efficiency_Surplus`. The original salary workbook has legacy calculations that require review before replacing its data source. The Tableau Public embeds remain available in the website archive.
+
+GitHub Actions checks the React snapshot against the pinned rebuild and runs the reconciliation tests and frontend build on PRs to `main`. A push to `main` can deploy Pages after both jobs pass.
