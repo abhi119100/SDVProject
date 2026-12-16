@@ -1,4 +1,5 @@
 import useInView from '../hooks/useInView'
+import { referenceSummary } from './ReferenceSeason'
 
 export default function Hero() {
   const [ref, isVisible] = useInView()
@@ -21,19 +22,18 @@ export default function Hero() {
 
         <p className="hero-sub">
           Do NBA teams get what they pay for? An analytical deep-dive into the
-          2024-25 season to uncover elite performers, positional trends, and the
-          players delivering the most {'\u2014'} or least {'\u2014'} value per dollar.
+          2024-25 season, with full-season player comparisons and a salary valuation baseline.
         </p>
 
         <div className="hero-meta">
           <span>{'\uD83C\uDFC0'} 2024-25 NBA Season</span>
           <span>{'\u00B7'}</span>
-          <span>{'\uD83D\uDCCA'} 590 Players Analyzed</span>
+          <span>{referenceSummary.player_seasons} Player Seasons</span>
           <span>{'\u00B7'}</span>
-          <span>{'\uD83D\uDCB0'} $4B+ in Salaries</span>
+          <span>{referenceSummary.valuation_eligible} Eligible Valuations</span>
         </div>
 
-        <a href="#project2" className="hero-cta" style={{ marginTop: '1rem' }}>
+        <a href="#reference" className="hero-cta" style={{ marginTop: '1rem' }}>
           Explore the Analysis
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
             <path d="M7 17L17 7M17 7H7M17 7v10" />
