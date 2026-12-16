@@ -8,7 +8,7 @@ Enhance the existing NBA Contract Valuation and Performance Analytics project in
 
 ## Current state
 
-Phase 1.1 audit is complete. See `phase-1-repository-audit.md` for the findings on the original implementation. The 2024–25 reference-season pipeline is now repaired locally, with 569 player-season records and 292 eligible valuations. See `2024-25-reference-season.md` for reproduction, source provenance and report details. React and Tableau still present the original snapshot.
+Phase 1.1 audit is complete. See `phase-1-repository-audit.md` for findings on the original implementation. The repaired 2024–25 pipeline yields 569 player-season records and 292 eligible valuations. The React reference-season view and generated local Tableau performance workbook use the repaired data. The Tableau Public embeds and earlier React analyses are archived. See `2024-25-reference-season.md` for reproduction and source details.
 
 ## Reference-season implementation scope
 
@@ -19,7 +19,7 @@ Repair 2024–25 as the reference season before expanding historical coverage:
 3. Apply minimum 60% regular-season availability using an explicit team-season denominator. An 82-game completed season requires at least 50 games. Evaluate traded players using full-season games, not a single stint. Retain ineligible players in financial coverage tables and explain valuation exclusions. Do not silently assume the old MPG and salary floors remain approved.
 4. Restore a reproducible pipeline with dependency definitions, deterministic outputs and appropriate data checks.
 5. Produce reviewable reports listing unmatched and excluded players with specific reasons, plus join counts, source coverage and reconciliation results.
-6. Recompute the analytical baseline and preserve the original presentation exports as a historical snapshot. Reconnecting React and Tableau, reviewing published claims, and expanding to other seasons remain follow-up work.
+6. Recompute the analytical baseline and preserve the original presentation exports as a historical snapshot. Expanding to other seasons and reviewing the Tableau salary workbook remain follow-up work.
 
 ## Git, review and publishing preferences
 

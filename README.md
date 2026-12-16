@@ -11,7 +11,7 @@
 
 **[View the Live Storyboard →](https://abhi119100.github.io/SDVProject/)**
 
-The live storyboard presents the original analysis. To reproduce the repaired 2024–25 dataset, eligibility decisions and join audit, follow the [reference season guide](docs/2024-25-reference-season.md).
+The React reference-season view uses the repaired 2024–25 dataset. The original charts and findings below describe the archived analysis. See the [reference season guide](docs/2024-25-reference-season.md) for reproduction, eligibility decisions and Tableau exports.
 
 ---
 

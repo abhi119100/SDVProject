@@ -1,14 +1,8 @@
 import { useState, useEffect } from 'react'
 
 const NAV_LINKS = [
-  { id: 'problem', label: 'The Problem' },
-  { id: 'data', label: 'Data' },
-  { id: 'project1', label: 'Performance' },
-  { id: 'project2', label: 'Salary' },
-  { id: 'steals', label: 'Steals' },
-  { id: 'findings', label: 'Findings' },
-  { id: 'tools', label: 'Tech' },
-  { id: 'compare', label: 'Compare' },
+  { id: 'reference', label: '2024–25 Analysis' },
+  { id: 'archive', label: 'Original Analysis' },
 ]
 
 export default function Navbar({ activeSection }) {

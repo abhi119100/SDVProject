@@ -632,3 +632,19 @@ section { padding: 5rem 2rem; position: relative; }
     .hero h1 { font-size: 2.4rem; }
     .player-card-header { height: 180px; }
 }
+
+.reference-season { padding-block: 4rem; scroll-margin-top: 5rem; }
+.reference-note { margin-block: 1.25rem; color: var(--text-dim); }
+.reference-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 1rem;
+    margin-block: 1rem;
+}
+.reference-controls label { display: grid; gap: .35rem; }
+.reference-controls select { color-scheme: dark; }
+.reference-table { margin-block: 1.25rem; overflow-x: auto; }
+.reference-table table { width: 100%; border-collapse: collapse; text-align: left; }
+.reference-table th, .reference-table td { padding: .65rem; border-bottom: 1px solid var(--border); }
+.original-analysis { margin-block: 2rem; scroll-margin-top: 5rem; }
+.original-analysis > summary { cursor: pointer; padding-block: 1rem; font-weight: 600; }

@@ -19,17 +19,13 @@ export default function Footer() {
         <div className="footer-col">
           <h4>Explore</h4>
           <ul>
-            <li><a href="#problem">The Problem</a></li>
-            <li><a href="#data">Data Pipeline</a></li>
-            <li><a href="#project1">Performance Analysis</a></li>
-            <li><a href="#project2">Salary Efficiency</a></li>
-            <li><a href="#findings">Key Discoveries</a></li>
-            <li><a href="#compare">Player Comparison</a></li>
+            <li><a href="#reference">2024–25 Reference Season</a></li>
+            <li><a href="#archive">Original Analysis</a></li>
           </ul>
         </div>
 
         <div className="footer-col">
-          <h4>Dashboards</h4>
+          <h4>Original Dashboards</h4>
           <ul>
             <li>
               <a href="https://public.tableau.com/app/profile/abhijit.sappidi/viz/Project1_17753948677050/Dashboard1?publish=yes" target="_blank" rel="noopener noreferrer">
