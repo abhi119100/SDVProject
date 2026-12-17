@@ -1,0 +1,63 @@
+name: Validate five-season NBA dataset
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'phase1*.py'
+      - 'explore_phase1.py'
+      - 'load_phase1.py'
+      - 'sql/phase1.sql'
+      - 'part_2.py'
+      - 'scripts/export_reference.py'
+      - 'requirements*.txt'
+      - 'tests/test_phase1.py'
+      - 'tests/phase1_ci.py'
+      - '.github/workflows/phase1.yml'
+  workflow_dispatch:
+    inputs:
+      live_sources:
+        description: Run the full rebuild against live data providers
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  five-season-rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: sdv
+          POSTGRES_PASSWORD: ci-local
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d sdv"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      SDV_PHASE1_DSN: postgresql://postgres:ci-local@localhost:5432/sdv
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements-phase1.txt
+      - run: python -m pip install -r requirements-phase1.txt
+      - if: ${{ !inputs.live_sources }}
+        run: python -m unittest discover -s tests -p phase1_ci.py -v
+      - if: inputs.live_sources
+        run: python phase1.py --fetch
+      - if: inputs.live_sources
+        run: python load_phase1.py
+      - if: inputs.live_sources
+        run: python explore_phase1.py
+      - if: inputs.live_sources
+        run: python -m unittest discover -s tests -p test_phase1.py -v

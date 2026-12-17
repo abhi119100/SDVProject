@@ -13,6 +13,8 @@
 
 The React reference-season view uses the repaired 2024–25 dataset. The original charts and findings below describe the archived analysis. See the [reference season guide](docs/2024-25-reference-season.md) for reproduction, eligibility decisions and Tableau exports.
 
+The [Phase 1 delivery guide](docs/phase-1-delivery.md) covers the five completed seasons, PostgreSQL, exploratory dashboards, and local Tableau workbooks.
+
 ---
 
 ## What I Built
