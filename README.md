@@ -15,6 +15,8 @@ The React reference-season view uses the repaired 2024–25 dataset. The origina
 
 The [Phase 1 delivery guide](docs/phase-1-delivery.md) covers the five completed seasons, PostgreSQL, exploratory dashboards, and local Tableau workbooks.
 
+The [Phase 2 model report](docs/phase-2-model-validation.md) documents the valuation models and their 2025–26 holdout results.
+
 ---
 
 ## What I Built
