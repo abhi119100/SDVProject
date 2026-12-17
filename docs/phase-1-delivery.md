@@ -21,7 +21,9 @@ python load_phase1.py
 python -m unittest discover -s tests -p test_phase1.py -v
 ```
 
-The loader replaces the tables in the dedicated `sdv_phase1` schema in one transaction. It checks that eligible counts match the CSV audit before committing. Query `sdv_phase1.valuation_cohort` for eligible observations or `sdv_phase1.player_seasons` for the full population. GitHub Actions rebuilds the data, loads PostgreSQL in a service container, generates the dashboards, and checks the results on relevant PRs or manual dispatch.
+The loader replaces the tables in the dedicated `sdv_phase1` schema in one transaction. It checks that eligible counts match the CSV audit before committing. Query `sdv_phase1.valuation_cohort` for eligible observations or `sdv_phase1.player_seasons` for the full population.
+
+On relevant PRs, GitHub Actions exercises all five seasons with generated provider-format files, PostgreSQL, and dashboard exports. This check uses no live salary pages. Use the workflow's manual `live_sources` option to attempt the real-source rebuild on a runner, or use the local commands above when provider pages are unavailable from GitHub Actions.
 
 ## Coverage
 
