@@ -12,8 +12,14 @@ on:
       - 'scripts/export_reference.py'
       - 'requirements*.txt'
       - 'tests/test_phase1.py'
+      - 'tests/phase1_ci.py'
       - '.github/workflows/phase1.yml'
   workflow_dispatch:
+    inputs:
+      live_sources:
+        description: Run the full rebuild against live data providers
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -45,7 +51,13 @@ jobs:
           cache: pip
           cache-dependency-path: requirements-phase1.txt
       - run: python -m pip install -r requirements-phase1.txt
-      - run: python phase1.py --fetch
-      - run: python load_phase1.py
-      - run: python explore_phase1.py
-      - run: python -m unittest discover -s tests -p test_phase1.py -v
+      - if: ${{ !inputs.live_sources }}
+        run: python -m unittest discover -s tests -p phase1_ci.py -v
+      - if: inputs.live_sources
+        run: python phase1.py --fetch
+      - if: inputs.live_sources
+        run: python load_phase1.py
+      - if: inputs.live_sources
+        run: python explore_phase1.py
+      - if: inputs.live_sources
+        run: python -m unittest discover -s tests -p test_phase1.py -v
