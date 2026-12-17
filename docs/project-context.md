@@ -2,6 +2,8 @@
 
 Updated: 2026-12-16.
 
+Phase 1 now has a five-season build, a verified PostgreSQL load, and local exploratory dashboards. See [Phase 1 delivery](phase-1-delivery.md) for coverage and the remaining source limitations. The user will commit and push the changes.
+
 ## Goal
 
 Enhance the existing NBA Contract Valuation and Performance Analytics project into a reproducible analytics pipeline and portfolio product with Tableau dashboards, an existing React frontend, recruiter visibility and potential commercial applications. Follow the final P1–P7 research framework and three-phase roadmap from the imported ChatGPT discussion. Findings must be reproducible rather than assumed correct from prior chat.
