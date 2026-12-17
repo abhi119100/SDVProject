@@ -1,0 +1,7 @@
+-r requirements-analysis.txt
+pandas==2.3.1
+pyarrow==21.0.0
+lxml==6.0.2
+beautifulsoup4==4.13.4
+plotly==6.2.0
+psycopg[binary]==3.2.9
