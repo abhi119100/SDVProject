@@ -16,7 +16,7 @@ def read_csv(name):
         return list(csv.DictReader(stream))
 
 
-def export_tableau_performance(seasons):
+def export_tableau_performance(seasons, output=OUTPUT, season_label=None):
     workbook = ET.parse(ROOT / "Project1 SDV (1).twb")
     source = workbook.find("./datasources/datasource")
     connection = source.find(".//connection[@class='textscan']")
@@ -25,12 +25,12 @@ def export_tableau_performance(seasons):
     # Retain the workbook's field order and add the repaired season identifiers.
     fields += ["Season", "Player_Key", "Stint_Teams", "Traded", "Scheduled_Games", "Availability"]
     csv_name = "tableau_performance.csv"
-    with (OUTPUT / csv_name).open("w", encoding="utf-8", newline="") as stream:
+    with (output / csv_name).open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=fields, extrasaction="ignore")
         writer.writeheader()
         writer.writerows(seasons)
 
-    connection.set("directory", OUTPUT.as_posix())
+    connection.set("directory", output.as_posix())
     connection.set("filename", csv_name)
     source.remove(source.find("extract"))
     for obj in source.findall(".//object"):
@@ -44,7 +44,14 @@ def export_tableau_performance(seasons):
     for parent_name in source.findall(".//parent-name"):
         if parent_name.text == "[nba_stats_cleaned.csv]":
             parent_name.text = f"[{csv_name}]"
-    workbook.write(OUTPUT / "tableau_performance.twb", encoding="utf-8", xml_declaration=True)
+    path = output / "tableau_performance.twb"
+    workbook.write(path, encoding="utf-8", xml_declaration=True)
+    if season_label:
+        # Tableau stores dashboard names in several element and attribute references.
+        content = path.read_text(encoding="utf-8")
+        content = content.replace("NBA Player Performance Dashboard 2024-25",
+                                  f"NBA Player Performance Dashboard {season_label}")
+        path.write_text(content, encoding="utf-8")
 
 
 def main():
