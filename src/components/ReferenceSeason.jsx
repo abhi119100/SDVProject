@@ -1,8 +1,6 @@
 import { useState } from 'react'
 import reference from '../data/reference-season.json'
 
-export const referenceSummary = reference.summary
-
 const metrics = [
   ['G', 'Games'], ['MP', 'Minutes per game'], ['PTS', 'Points per game'],
   ['TRB', 'Rebounds per game'], ['AST', 'Assists per game'], ['PER', 'PER'],
@@ -24,7 +22,7 @@ export default function ReferenceSeason() {
   return (
     <section id="reference" className="container reference-season">
       <h2 className="section-title">2024–25 Reference Season</h2>
-      <p className="section-subtitle">Explore full-season performance and see how many players qualified for the salary valuation baseline.</p>
+      <p className="section-subtitle">Explore full-season performance and compare any two players.</p>
       <div className="stats-grid">
         {[
           [summary.player_seasons, 'Player seasons'],
@@ -39,7 +37,7 @@ export default function ReferenceSeason() {
       </div>
       <p className="reference-note">
         Valuation requires at least {summary.minimum_games} of {summary.scheduled_games} games
-        and a matched salary. The salary-to-PER baseline has an in-sample R² of {summary.training_r_squared.toFixed(3)}.
+        and a matched salary. This single-season view is descriptive; the tested models are in the results above.
         The source join found {summary.unmatched_by_direction.stats_without_salary} players with stats but no salary
         and {summary.unmatched_by_direction.salary_without_stats} with salary but no stats.
       </p>
