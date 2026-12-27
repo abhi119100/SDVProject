@@ -10,16 +10,16 @@ export default function Footer() {
             <span className="footer-logo-text">NBA Analytics</span>
           </div>
           <p>
-            A data-driven analysis of NBA player salaries vs. on-court
-            performance for the 2024-25 season. Built to surface the players
-            delivering the most value per dollar.
+            NBA salaries compared with on-court performance across five
+            seasons, with models tested on a held-out season.
           </p>
         </div>
 
         <div className="footer-col">
           <h4>Explore</h4>
           <ul>
-            <li><a href="#reference">2024–25 Reference Season</a></li>
+            <li><a href="#results">Results</a></li>
+            <li><a href="#reference">2024–25 Players</a></li>
             <li><a href="#archive">Original Analysis</a></li>
           </ul>
         </div>
@@ -59,7 +59,7 @@ export default function Footer() {
               </a>
             </li>
             <li>
-              <a href="https://www.linkedin.com/in/abhijit-sappidi/" target="_blank" rel="noopener noreferrer">
+              <a href="https://www.linkedin.com/in/abhijit-s-a89b6016b" target="_blank" rel="noopener noreferrer">
                 LinkedIn
               </a>
             </li>
@@ -88,7 +88,7 @@ export default function Footer() {
       <div className="footer-bottom">
         <p>&copy; {year} Abhijit Sappidi. All rights reserved.</p>
         <p>
-          Built with React + Vite {'\u00B7'} University of North Texas {'\u00B7'} 2024-25 NBA Season
+          Built with React + Vite {'\u00B7'} University of North Texas {'\u00B7'} 2021–22 to 2025–26
         </p>
       </div>
     </footer>

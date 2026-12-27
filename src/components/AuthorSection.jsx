@@ -16,12 +16,11 @@ export default function AuthorSection() {
 
           <div className="author-info" style={{ textAlign: 'left' }}>
             <h3>Abhijit Sappidi</h3>
-            <div className="author-role">Data Analyst · Sports Analytics · Visualization</div>
+            <div className="author-role">Software Engineer, Backend & AI Systems</div>
             <p>
-              Passionate about turning raw data into compelling visual stories.
-              This project combines NBA performance metrics with salary data to
-              surface the players delivering the most — and least — value per
-              dollar in the 2024-25 season.
+              Built the five-season data pipeline, the valuation models and this site.
+              The original idea was proposed as a three-person course project at
+              the University of North Texas.
             </p>
             <div className="author-links">
               <a href="https://github.com/abhi119100" target="_blank" rel="noopener noreferrer">
@@ -30,7 +29,7 @@ export default function AuthorSection() {
                 </svg>
                 GitHub
               </a>
-              <a href="https://www.linkedin.com/in/abhijit-sappidi/" target="_blank" rel="noopener noreferrer">
+              <a href="https://www.linkedin.com/in/abhijit-s-a89b6016b" target="_blank" rel="noopener noreferrer">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05a3.74 3.74 0 013.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 11-.01-4.13 2.06 2.06 0 01.01 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77A1.75 1.75 0 000 1.73v20.54A1.75 1.75 0 001.77 24h20.45A1.75 1.75 0 0024 22.27V1.73A1.75 1.75 0 0022.22 0h.01z" />
                 </svg>
