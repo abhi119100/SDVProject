@@ -1,73 +1,43 @@
-import AuthorSection from './components/AuthorSection'
-import DashboardLinks from './components/DashboardLinks'
-import DataSection from './components/DataSection'
-import FindingsSection from './components/FindingsSection'
+import { useEffect, useRef } from 'react'
+import useRoute from './hooks/useRoute'
+import Header from './components/Header'
 import Footer from './components/Footer'
-import Hero from './components/Hero'
-import ModelResults from './components/ModelResults'
-import LimitationsSection from './components/LimitationsSection'
-import Navbar from './components/Navbar'
-import PlayerComparison from './components/PlayerComparison'
-import ProblemSection from './components/ProblemSection'
-import Project1Section from './components/Project1Section'
-import Project2Section from './components/Project2Section'
-import ReferenceSeason from './components/ReferenceSeason'
-import StealsSection from './components/StealsSection'
-import ToolsSection from './components/ToolsSection'
-import useScrollSpy from './hooks/useScrollSpy'
+import Home from './pages/Home'
+import Value from './pages/Value'
+import Players from './pages/Players'
+import Model from './pages/Model'
+import Data from './pages/Data'
+import Dashboards from './pages/Dashboards'
 
-const SECTION_IDS = ['results', 'reference', 'archive']
+const PAGES = {
+  '': { title: 'NBA Player Value', Page: Home },
+  value: { title: 'Value map', Page: Value },
+  players: { title: 'Players', Page: Players },
+  model: { title: 'Model', Page: Model },
+  data: { title: 'Data', Page: Data },
+  dashboards: { title: 'Dashboards', Page: Dashboards },
+}
 
 export default function App() {
-  const activeSection = useScrollSpy(SECTION_IDS)
+  const requested = useRoute()
+  const route = PAGES[requested] ? requested : ''
+  const { title, Page } = PAGES[route]
+  const main = useRef(null)
+  const previous = useRef(route)
+
+  useEffect(() => {
+    document.title = route ? `${title} | NBA Player Value` : title
+    if (previous.current !== route) {
+      previous.current = route
+      window.scrollTo(0, 0)
+      main.current.focus({ preventScroll: true })
+    }
+  }, [route, title])
 
   return (
     <>
-      <Navbar activeSection={activeSection} />
-      <Hero />
-      <ModelResults />
-      <ReferenceSeason />
-
-      <details id="archive" className="original-analysis">
-        <summary className="container">Original analysis archive</summary>
-        <p className="container reference-note">
-          The first version of this project covered 2024–25 only. Its charts, Tableau dashboards and
-          comparisons use an earlier snapshot of 200 players with looser eligibility rules, and its
-          model was scored on the same players it was fitted to. Use the results above for conclusions.
-        </p>
-        <ProblemSection />
-
-        <div className="divider" />
-        <DataSection />
-
-        <div className="divider" />
-        <Project1Section />
-
-        <div className="divider" />
-        <Project2Section />
-
-        <div className="divider" />
-        <StealsSection />
-
-        <div className="divider" />
-        <FindingsSection />
-
-        <div className="divider" />
-        <PlayerComparison />
-
-        <div className="divider" />
-        <LimitationsSection />
-
-        <div className="divider" />
-        <ToolsSection />
-
-        <div className="divider" />
-        <DashboardLinks />
-      </details>
-
-      <div className="divider" />
-      <AuthorSection />
-
+      <Header route={route} />
+      <main ref={main} tabIndex={-1}><Page /></main>
       <Footer />
     </>
   )

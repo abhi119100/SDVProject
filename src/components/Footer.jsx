@@ -1,94 +1,12 @@
 export default function Footer() {
-  const year = new Date().getFullYear()
-
   return (
     <footer className="site-footer">
-      <div className="footer-top">
-        <div className="footer-col footer-about">
-          <div className="footer-logo">
-            <span className="footer-logo-icon">{'\uD83C\uDFC0'}</span>
-            <span className="footer-logo-text">NBA Analytics</span>
-          </div>
-          <p>
-            NBA salaries compared with on-court performance across five
-            seasons, with models tested on a held-out season.
-          </p>
-        </div>
-
-        <div className="footer-col">
-          <h4>Explore</h4>
-          <ul>
-            <li><a href="#results">Results</a></li>
-            <li><a href="#reference">2024–25 Players</a></li>
-            <li><a href="#archive">Original Analysis</a></li>
-          </ul>
-        </div>
-
-        <div className="footer-col">
-          <h4>Original Dashboards</h4>
-          <ul>
-            <li>
-              <a href="https://public.tableau.com/app/profile/abhijit.sappidi/viz/Project1_17753948677050/Dashboard1?publish=yes" target="_blank" rel="noopener noreferrer">
-                Tableau {'\u2014'} Performance
-              </a>
-            </li>
-            <li>
-              <a href="https://public.tableau.com/app/profile/abhijit.sappidi/viz/Project2-1_17762938665760/Dashboard1?publish=yes" target="_blank" rel="noopener noreferrer">
-                Tableau {'\u2014'} Salary
-              </a>
-            </li>
-            <li>
-              <a href={`${import.meta.env.BASE_URL}nba_salary_dashboard.html`} target="_blank" rel="noopener noreferrer">
-                Plotly Dashboard
-              </a>
-            </li>
-            <li>
-              <a href="https://colab.research.google.com/drive/120LIrDY7E4Rv74QtGQCaO8xlsG3Kqzvd" target="_blank" rel="noopener noreferrer">
-                Google Colab Notebook
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div className="footer-col">
-          <h4>Connect</h4>
-          <ul>
-            <li>
-              <a href="https://github.com/abhi119100" target="_blank" rel="noopener noreferrer">
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://www.linkedin.com/in/abhijit-s-a89b6016b" target="_blank" rel="noopener noreferrer">
-                LinkedIn
-              </a>
-            </li>
-            <li>
-              <a href="https://github.com/abhi119100/SDVProject" target="_blank" rel="noopener noreferrer">
-                Source Code
-              </a>
-            </li>
-          </ul>
-          <h4 style={{ marginTop: '1.25rem' }}>Data Sources</h4>
-          <ul>
-            <li>
-              <a href="https://www.kaggle.com/datasets/ratin21/nba-player-stats-2024-25-per-game" target="_blank" rel="noopener noreferrer">
-                Kaggle {'\u2014'} Player Stats
-              </a>
-            </li>
-            <li>
-              <a href="https://www.kaggle.com/datasets/ratin21/nba-player-salaries-2024-25" target="_blank" rel="noopener noreferrer">
-                Kaggle {'\u2014'} Salaries
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <div className="footer-bottom">
-        <p>&copy; {year} Abhijit Sappidi. All rights reserved.</p>
-        <p>
-          Built with React + Vite {'\u00B7'} University of North Texas {'\u00B7'} 2021–22 to 2025–26
+      <div className="wrap footer-row">
+        <p>Built by Abhijit Sappidi, Software Engineer, Backend &amp; AI Systems.</p>
+        <p className="footer-links">
+          <a href="https://github.com/abhi119100/SDVProject">Source code</a>
+          <a href="https://github.com/abhi119100">GitHub</a>
+          <a href="https://www.linkedin.com/in/abhijit-s-a89b6016b">LinkedIn</a>
         </p>
       </div>
     </footer>
