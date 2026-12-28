@@ -7,7 +7,7 @@ const steals = [
   {
     rank: 1, name: 'Shai Gilgeous-Alexander', team: 'OKC', pos: 'PG',
     salary: '$35.86M', per: 30.7, expected: 18.69, surplus: '+12.01',
-    label: "\uD83C\uDFC6 LEAGUE'S BEST VALUE", playerId: 1628983,
+    label: "\uD83C\uDFC6 LARGEST SURPLUS", playerId: 1628983,
     teamLogo: TEAM_LOGO(1610612760),
   },
   {
@@ -49,19 +49,19 @@ const overpaid = [
   {
     name: 'Fred VanVleet', team: 'HOU', pos: 'PG',
     salary: '$42.85M', per: 12.8, expected: 19.90, surplus: '\u22127.10',
-    label: '\u26A0 WAY OVERPAID', playerId: 1627832,
+    label: '\u26A0 BELOW EXPECTATION', playerId: 1627832,
     teamLogo: TEAM_LOGO(1610612745),
   },
   {
     name: 'Jerami Grant', team: 'POR', pos: 'PF',
     salary: '$29.79M', per: 10.9, expected: 17.65, surplus: '\u22126.75',
-    label: '\u26A0 WAY OVERPAID', playerId: 203924,
+    label: '\u26A0 BELOW EXPECTATION', playerId: 203924,
     teamLogo: TEAM_LOGO(1610612757),
   },
   {
     name: 'Gabe Vincent', team: 'LAL', pos: 'PG',
     salary: '$11.00M', per: 7.4, expected: 14.49, surplus: '\u22127.09',
-    label: '\u26A0 WAY OVERPAID', playerId: 1629216,
+    label: '\u26A0 BELOW EXPECTATION', playerId: 1629216,
     teamLogo: TEAM_LOGO(1610612747),
   },
 ]
@@ -77,8 +77,8 @@ export default function StealsSection() {
 
       <div ref={ref} className={`container fade-in ${isVisible ? 'visible' : ''}`}>
         <div className="section-label">Top Performers</div>
-        <h2 className="section-title">The Biggest Steals in the NBA</h2>
-        <p className="section-subtitle">Players massively outperforming their contracts {"\u2014"} the smartest money in basketball.</p>
+        <h2 className="section-title">Largest Surpluses in the Sample</h2>
+        <p className="section-subtitle">Players whose PER exceeded what the model expected for their salary {"\u2014"} selected from the 200-player sample.</p>
 
         <div className="spotlight-grid">
           {steals.map((p) => (
@@ -118,7 +118,7 @@ export default function StealsSection() {
             color: 'var(--red)',
           }}
         >
-{'\u26A0'} Most Overpaid Contracts
+{'\u26A0'} Selected Players Below Expectation
         </h3>
 
         <div className="spotlight-grid">

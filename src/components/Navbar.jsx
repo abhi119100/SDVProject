@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react'
 
 const NAV_LINKS = [
-  { id: 'reference', label: '2024–25 Analysis' },
+  { id: 'results', label: 'Results' },
+  { id: 'reference', label: '2024–25 Players' },
   { id: 'archive', label: 'Original Analysis' },
 ]
 

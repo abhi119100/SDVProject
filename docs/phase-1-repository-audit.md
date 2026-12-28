@@ -2,6 +2,8 @@
 
 Audit date: 2026-12-16. Scope: the local ProjectSDV checkout, existing CSVs, Python code, React source, Tableau workbook XML, proposal PDF, presentation text and Power BI archive structure. No original data or application source was changed. This report records local evidence, not independent verification of salaries or NBA statistics against upstream providers.
 
+> Files have since moved: original CSVs are in `data/archive/`, and Tableau and Power BI workbooks are in `dashboards/`. The presentations and proposal were removed. File names below are the originals.
+
 ## Assessment
 
 Reuse the existing application and visualization designs. Preserve the current analysis as a historical baseline, but rebuild its ingestion, identity resolution and analytical tables before extending the findings. The repository is a functioning static presentation of a one-season analysis, not yet a reproducible multi-season analytics pipeline.
@@ -70,7 +72,7 @@ With salary `s` in millions, the saved curve is `12.6856729274 + 0.1628632406*s 
 |---|---|
 | 590 players analyzed | 590 records, 481 distinct names in stats; 200 names in salary model. State each population accurately. |
 | R² approximately 0.25; 75% unexplained | Saved model reproduces R²=0.300205, approximately 70% unexplained **within this training sample**. Neither figure establishes that scouting causally determines contract value. |
-| Seven of top ten surplus players are centers | Six of ten are labelled C in the saved dataset. Rankings must be recomputed after the cohort repair. |
+| Seven of top ten surplus players are centers | Correct for the saved 200-player dataset: seven of ten are labelled C. (An earlier version of this audit said six.) Rankings differ after the cohort repair. |
 | 40% of max-contract players have positive surplus | 24/50 (48%) of players in the code's >=$25M tier have positive surplus. That tier does not identify actual max contracts. Actual contract eligibility and cap-relative salary are missing. |
 | PER/scoring r=0.72 and usage/scoring r=0.68 | On 590 records: 0.6252 and 0.7888. On 200 model records: 0.7637 and 0.9120. Neither supplied population reproduces those claims. They also appear in the original proposal, which is not evidence of a completed calculation. |
 | Assists/team offensive efficiency r=0.56 | Team offensive-efficiency data is absent from both CSVs. Cannot reproduce. |
@@ -87,7 +89,7 @@ Collect complete roster costs and separately defined payroll/cap/tax measures. R
 
 ### 6. Reconnect dashboards and generate presentation data
 
-The Project 1 Tableau workbook references `C:/Users/abhij/Downloads/nba_stats_cleaned.csv`, absent from this checkout. Project 2 points to the existing merged CSV in this workspace. Both workbooks reference temporary Tableau `.hyper` extracts not packaged in the repository. Reconnect to canonical exports and package or rebuild extracts. Workbook XML inspection does not establish successful Tableau refresh.
+The Project 1 Tableau workbook references a local `nba_stats_cleaned.csv`, absent from this checkout. Project 2 points to the existing merged CSV in this workspace. Both workbooks reference temporary Tableau `.hyper` extracts not packaged in the repository. Reconnect to canonical exports and package or rebuild extracts. Workbook XML inspection does not establish successful Tableau refresh.
 
 The frontend comparison JSON agrees with its CSV baseline but is a curated 53-player subset, has no season/eligibility metadata, and has no generation step. Most narrative statistics are hardcoded in components. Generate data and headline summaries from one versioned analysis output, including sample definition and model version.
 

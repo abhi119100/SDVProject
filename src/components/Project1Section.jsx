@@ -17,8 +17,7 @@ export default function Project1Section() {
           <h3>Positional Scoring Breakdown</h3>
           <p>
             Point Guards (PG) lead all positions at{' '}
-            <strong style={{ color: 'var(--accent)' }}>10.52 avg PPG</strong>, confirming
-            their primary ball-handling and scoring role. Power Forwards rank second at 10.05
+            <strong style={{ color: 'var(--accent)' }}>10.52 avg PPG</strong>. Power Forwards rank second at 10.05
             PPG — reflecting the evolution of the stretch big man in modern NBA. Centers have
             the lowest average at 8.63 PPG, as their role emphasizes interior defense and
             rebounding.
@@ -34,7 +33,7 @@ export default function Project1Section() {
           <h3>Beyond Averages: The Full Distribution</h3>
           <p>
             Bar charts only show averages. Box plots reveal the full story — range, outliers,
-            and spread. PG has the highest median and widest spread: from bench players (3-4
+            and spread. PG has the widest spread, while SF has the highest median: from bench players (3-4
             PPG) to superstars (32+ PPG), showing the biggest performance gap of any position.
           </p>
           <p>
@@ -47,17 +46,10 @@ export default function Project1Section() {
         <div className="story-block">
           <h3>Correlation Findings</h3>
           <p>
-            PER correlates strongly with scoring ability (
-            <strong style={{ color: 'var(--green)' }}>r = 0.72</strong>), high Usage Rate
+            PER correlates with scoring (
+            <strong style={{ color: 'var(--green)' }}>r = 0.63</strong>), and high Usage Rate
             correlates with higher scoring (
-            <strong style={{ color: 'var(--green)' }}>r = 0.68</strong>), and Assists
-            correlate with team offensive efficiency (
-            <strong style={{ color: 'var(--blue)' }}>r = 0.56</strong>).
-          </p>
-          <p>
-            Interestingly, the most efficient players aren{'\u2019'}t always those with the
-            highest usage — suggesting that ball-dominant players face diminishing returns on
-            efficiency.
+            <strong style={{ color: 'var(--green)' }}>r = 0.79</strong>) across the 590 source records.
           </p>
         </div>
 
@@ -83,11 +75,11 @@ export default function Project1Section() {
             <div className="stat-label">C Avg PPG (Lowest)</div>
           </div>
           <div className="stat-card">
-            <div className="stat-number green">0.72</div>
+            <div className="stat-number green">0.63</div>
             <div className="stat-label">PER {'\u2194'} Scoring</div>
           </div>
           <div className="stat-card">
-            <div className="stat-number teal">0.68</div>
+            <div className="stat-number teal">0.79</div>
             <div className="stat-label">USG% {'\u2194'} Scoring</div>
           </div>
         </div>

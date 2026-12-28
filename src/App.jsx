@@ -4,6 +4,7 @@ import DataSection from './components/DataSection'
 import FindingsSection from './components/FindingsSection'
 import Footer from './components/Footer'
 import Hero from './components/Hero'
+import ModelResults from './components/ModelResults'
 import LimitationsSection from './components/LimitationsSection'
 import Navbar from './components/Navbar'
 import PlayerComparison from './components/PlayerComparison'
@@ -15,7 +16,7 @@ import StealsSection from './components/StealsSection'
 import ToolsSection from './components/ToolsSection'
 import useScrollSpy from './hooks/useScrollSpy'
 
-const SECTION_IDS = ['reference', 'archive']
+const SECTION_IDS = ['results', 'reference', 'archive']
 
 export default function App() {
   const activeSection = useScrollSpy(SECTION_IDS)
@@ -24,13 +25,15 @@ export default function App() {
     <>
       <Navbar activeSection={activeSection} />
       <Hero />
+      <ModelResults />
       <ReferenceSeason />
 
       <details id="archive" className="original-analysis">
         <summary className="container">Original analysis archive</summary>
         <p className="container reference-note">
-          These charts, findings, Tableau embeds, and salary comparisons use the original
-          2024–25 snapshot and its earlier eligibility rules.
+          The first version of this project covered 2024–25 only. Its charts, Tableau dashboards and
+          comparisons use an earlier snapshot of 200 players with looser eligibility rules, and its
+          model was scored on the same players it was fitted to. Use the results above for conclusions.
         </p>
         <ProblemSection />
 

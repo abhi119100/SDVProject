@@ -646,5 +646,9 @@ section { padding: 5rem 2rem; position: relative; }
 .reference-table { margin-block: 1.25rem; overflow-x: auto; }
 .reference-table table { width: 100%; border-collapse: collapse; text-align: left; }
 .reference-table th, .reference-table td { padding: .65rem; border-bottom: 1px solid var(--border); }
-.original-analysis { margin-block: 2rem; scroll-margin-top: 5rem; }
+.original-analysis { margin-block: 2rem; scroll-margin-top: 5rem; overflow-x: clip; }
 .original-analysis > summary { cursor: pointer; padding-block: 1rem; font-weight: 600; }
+.reference-season .reference-note { color: var(--text-muted); max-width: 75ch; }
+.reference-season .reference-note a { color: var(--accent); }
+.reference-table caption { text-align: left; font-weight: 600; padding-block: .5rem; }
+.results-heading { font-size: 1.2rem; margin-top: 2.5rem; }

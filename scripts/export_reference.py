@@ -17,7 +17,7 @@ def read_csv(name):
 
 
 def export_tableau_performance(seasons, output=OUTPUT, season_label=None):
-    workbook = ET.parse(ROOT / "Project1 SDV (1).twb")
+    workbook = ET.parse(ROOT / "dashboards/performance-2024-25.twb")
     source = workbook.find("./datasources/datasource")
     connection = source.find(".//connection[@class='textscan']")
     relation = source.find("./connection/relation")

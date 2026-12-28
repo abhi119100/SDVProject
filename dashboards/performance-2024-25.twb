@@ -25,7 +25,7 @@
       <connection class='federated'>
         <named-connections>
           <named-connection caption='nba_stats_cleaned' name='textscan.104xeve1wc5tgk16r4ute11lnnt2'>
-            <connection class='textscan' directory='C:/Users/abhij/Downloads' filename='nba_stats_cleaned.csv' password='' server='' />
+            <connection class='textscan' directory='../data/archive' filename='nba_stats_cleaned.csv' password='' server='' />
           </named-connection>
         </named-connections>
         <relation connection='textscan.104xeve1wc5tgk16r4ute11lnnt2' name='nba_stats_cleaned.csv' table='[nba_stats_cleaned#csv]' type='table'>
@@ -480,7 +480,7 @@
       <column caption='Usg%' datatype='real' name='[USG%]' role='measure' type='quantitative' />
       <column caption='nba_stats_cleaned.csv' datatype='table' name='[__tableau_internal_object_id__].[nba_stats_cleaned.csv_2B1B1FD93FE44B2FB9CE5E375C9E1E05]' role='measure' type='quantitative' />
       <extract _.fcp.VConnDownstreamExtractsWithWarnings.true...user-specific='false' count='-1' enabled='true' object-id='' units='records'>
-        <connection access_mode='readonly' author-locale='en_US' class='hyper' dbname='C:/Users/abhij/AppData/Local/Temp/TableauTemp/#TableauTemp_0mhxnjs1pgfmx31bzsdbp1qal12r.hyper' default-settings='hyper' schema='Extract' sslmode='' tablename='Extract' update-time='03/07/2026 01:09:32 AM' username='tableau_internal_user'>
+        <connection access_mode='readonly' author-locale='en_US' class='hyper' dbname='#TableauTemp_0mhxnjs1pgfmx31bzsdbp1qal12r.hyper' default-settings='hyper' schema='Extract' sslmode='' tablename='Extract' update-time='03/07/2026 01:09:32 AM' username='tableau_internal_user'>
           <relation name='Extract' table='[Extract].[Extract]' type='table' />
           <metadata-records>
             <metadata-record class='column'>
