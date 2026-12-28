@@ -2,9 +2,11 @@
 
 Updated: 2026-12-16.
 
-Phase 1 now has a five-season build, a verified PostgreSQL load, and local exploratory dashboards. See [Phase 1 delivery](phase-1-delivery.md) for coverage and the remaining source limitations. The user will commit and push the changes.
+Phase 1 now has a five-season build, a verified PostgreSQL load, and local exploratory dashboards. See [Phase 1 delivery](phase-1-delivery.md) for coverage and the remaining source limitations. It is merged.
 
-Phase 2 now has both temporal valuation benchmarks and a held-out evaluation. See [Phase 2 model validation](phase-2-model-validation.md) for the results and limits. The user will review and push the local Phase 2 branch.
+Phase 2 now has both temporal valuation benchmarks and a held-out evaluation. See [Phase 2 model validation](phase-2-model-validation.md) for the results and limits. It is merged, and the site shows the held-out results.
+
+Roster construction, postseason value, hidden contributions and payroll efficiency are future work, outside the finished project.
 
 ## Goal
 

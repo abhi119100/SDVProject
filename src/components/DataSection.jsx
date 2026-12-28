@@ -70,7 +70,7 @@ export default function DataSection() {
           style={{ marginTop: '2rem' }}
         >
           <h3>Data Cleaning Process</h3>
-          <p><strong>1.</strong> Handled traded players — kept TOT (Total) rows for full-season stats</p>
+          <p><strong>1.</strong> Kept both season totals and team rows for traded players, which counted some players more than once. The rebuilt pipeline fixes this</p>
           <p><strong>2.</strong> Filtered for statistical significance: minimum 15 games played</p>
           <p><strong>3.</strong> Standardized positions to 5 categories: PG, SG, SF, PF, C</p>
           <p><strong>4.</strong> Converted all statistics to numeric format</p>
@@ -86,7 +86,7 @@ export default function DataSection() {
               textTransform: 'uppercase',
             }}
           >
-            Final cleaned dataset: 590 players × 32 attributes
+            Original cleaned dataset: 590 records for 481 players × 32 attributes
           </p>
           <p style={{ marginTop: '.75rem' }}>
             <a

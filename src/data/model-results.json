@@ -1,0 +1,72 @@
+{
+  "source_sha256": "98b7c6e831d329a4cdd1396e8a90e603933eb13f0755a16bc597b787c7546b10",
+  "coverage": {
+    "player_seasons": 2867,
+    "eligible": 1479
+  },
+  "split": {
+    "train": 886,
+    "selection": 146,
+    "calibration": 146,
+    "test": 301
+  },
+  "models": {
+    "M1": {
+      "mae": 2.7330179306712523,
+      "r2": 0.30160645969266797,
+      "baseline_mae": 3.326079734219269,
+      "coverage": 0.920265780730897,
+      "tiers": {
+        "under_5": {
+          "n": 156,
+          "mae": 2.685173369525431,
+          "mean_actual_minus_prediction": 0.32574433517710094
+        },
+        "5_to_under_15": {
+          "n": 92,
+          "mae": 3.0260528512190223,
+          "mean_actual_minus_prediction": -0.09267263577055561
+        },
+        "15_to_under_25": {
+          "n": 35,
+          "mae": 2.371642258309483,
+          "mean_actual_minus_prediction": -0.8483302443174456
+        },
+        "25_or_more": {
+          "n": 18,
+          "mae": 2.3526116740609813,
+          "mean_actual_minus_prediction": 1.1163498656748962
+        }
+      }
+    },
+    "M2": {
+      "mae": 3.936230134824197,
+      "r2": 0.5683127961231933,
+      "baseline_mae": 5.784861719526202,
+      "coverage": 0.9634551495016611,
+      "tiers": {
+        "under_5": {
+          "n": 156,
+          "mae": 2.0618190796989837,
+          "mean_actual_minus_prediction": -1.6889167162568441
+        },
+        "5_to_under_15": {
+          "n": 92,
+          "mae": 4.02006035388972,
+          "mean_actual_minus_prediction": 1.8462885856638036
+        },
+        "15_to_under_25": {
+          "n": 35,
+          "mae": 8.510782033626255,
+          "mean_actual_minus_prediction": 7.492960454220726
+        },
+        "25_or_more": {
+          "n": 18,
+          "mae": 10.857698356348264,
+          "mean_actual_minus_prediction": 10.386380564127533
+        }
+      },
+      "mae_usd": 6087261.816601576
+    }
+  }
+}

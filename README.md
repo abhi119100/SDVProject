@@ -1,102 +1,84 @@
-# NBA Player Value: Performance Metrics & Salary Efficiency
+# NBA Player Value
 
-[![Live Site](https://img.shields.io/badge/Live_Site-GitHub_Pages-orange?style=for-the-badge)](https://abhi119100.github.io/SDVProject/)
-[![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white)](https://colab.research.google.com/drive/120LIrDY7E4Rv74QtGQCaO8xlsG3Kqzvd)
-[![Tableau](https://img.shields.io/badge/Tableau-Public-E97627?style=flat-square&logo=tableau&logoColor=white)](https://public.tableau.com/app/profile/abhijit.sappidi/viz/Project2-1_17762938665760/Dashboard1)
-[![Pandas](https://img.shields.io/badge/Pandas-Data_Analysis-150458?style=flat-square&logo=pandas&logoColor=white)]()
-[![Scikit-learn](https://img.shields.io/badge/Scikit--learn-Regression-F7931E?style=flat-square&logo=scikit-learn&logoColor=white)]()
-[![Plotly](https://img.shields.io/badge/Plotly-Interactive_Charts-3F4F75?style=flat-square&logo=plotly&logoColor=white)]()
+Do NBA teams get what they pay for? A five-season data pipeline and two valuation models, tested on a season the models never saw.
 
-> Do NBA teams get what they pay for? An analytical deep-dive into the 2024-25 season exploring player efficiency, salary distribution, and contract value across 590 players.
+**[Live site](https://abhi119100.github.io/SDVProject/)** · [Model report](docs/phase-2-model-validation.md) · [Data coverage](docs/phase-1-delivery.md)
 
-**[View the Live Storyboard →](https://abhi119100.github.io/SDVProject/)**
+## Results
 
-The React reference-season view uses the repaired 2024–25 dataset. The original charts and findings below describe the archived analysis. See the [reference season guide](docs/2024-25-reference-season.md) for reproduction, eligibility decisions and Tableau exports.
+Models were fitted on 2021–22 to 2023–24, selected and calibrated on 2024–25, frozen, then scored on 301 player seasons from 2025–26.
 
-The [Phase 1 delivery guide](docs/phase-1-delivery.md) covers the five completed seasons, PostgreSQL, exploratory dashboards, and local Tableau workbooks.
+| Model | Test error | Always guessing the median | R² |
+|---|---:|---:|---:|
+| Salary from performance | 3.94 cap points ($6.09M) | 5.78 cap points | 0.568 |
+| Performance (PER) from salary | 2.73 PER | 3.33 PER | 0.302 |
 
-The [Phase 2 model report](docs/phase-2-model-validation.md) documents the valuation models and their 2025–26 holdout results.
+A cap point is 1% of that season's salary cap.
 
----
+**Main limit:** the salary model underpredicts players earning 25% or more of the cap by 10.4 points on average. It should not be used to judge maximum-salary deals, and it does not forecast contracts at signing.
 
-## What I Built
+## How it works
 
-A two-phase data visualization project analyzing the relationship between NBA player salaries and on-court performance. Phase 1 explores the performance landscape (scoring distributions, positional profiles, correlation analysis). Phase 2 overlays salary data to identify undervalued and overpaid players using a polynomial regression model that computes **Efficiency Surplus** — the gap between actual and expected PER for a given salary.
+1. **Collect:** download five seasons of player, team, playoff and salary data, and record a SHA-256 hash for each file.
+2. **Match:** join players across sources. Traded players get one season row, with team stints kept separately. Unmatched and excluded records are listed in audit files.
+3. **Filter:** keep players with at least 60% of games played and a matched salary: 1,479 of 2,867 player seasons.
+4. **Load:** replace the PostgreSQL tables in one transaction after checking row counts.
+5. **Model:** compare each candidate with a median baseline, and choose before looking at the test season.
+6. **Publish:** show aggregate results in a React site on GitHub Pages.
 
-The project culminates in an interactive storytelling webpage with embedded Tableau dashboards, Plotly visualizations, and player spotlight cards featuring NBA headshots and team logos.
+## Stack
 
-## Key Findings
+Python, pandas, scikit-learn, PostgreSQL, React, Vite, Tableau, Plotly, GitHub Actions
 
-- **Shai Gilgeous-Alexander** has the highest Efficiency Surplus (+12.01) — the league's best contract value
-- **7 of the top 10 value players are centers** — the most efficient position investment
-- **OKC Thunder** lead all teams with +2.22 average surplus — the smartest spenders
-- **75% of player efficiency is NOT explained by salary** (R² ≈ 0.25), meaning contract value is mostly determined by scouting, not spending
+## Run it
 
-## Tech Stack
+Requires Python 3.13 and Node 22.
 
-| Layer | Tools |
-|-------|-------|
-| **Data Engineering** | Python, Pandas, NumPy, Scikit-learn (Google Colab) |
-| **Static Visualization** | Matplotlib, Seaborn |
-| **Interactive Dashboards** | Tableau Public, Microsoft Power BI, Plotly |
-| **Frontend** | React 19, Vite, JavaScript (custom hooks, component architecture) |
-| **Hosting** | GitHub Pages (via `gh-pages`) |
+```sh
+# Data and models
+python -m pip install -r requirements-phase1.txt -r requirements-phase2.txt
+python part_2.py --fetch
+python phase1.py --fetch
+python phase2.py
+python scripts/export_model_results.py
 
-## Project Structure
-
-```
-├── index.html                          # Vite entry point
-├── vite.config.js                      # Vite config (base path for GitHub Pages)
-├── package.json                        # Dependencies & scripts
-├── src/
-│   ├── main.jsx                        # React entry
-│   ├── App.jsx                         # Root component (assembles all sections)
-│   ├── App.css                         # Global styles & design tokens
-│   ├── components/                     # 15 React components
-│   │   ├── Navbar.jsx                  # Fixed nav with scroll-spy
-│   │   ├── Hero.jsx                    # Animated hero section
-│   │   ├── Ticker.jsx                  # Scrolling stats ticker
-│   │   ├── Section.jsx                 # Reusable section wrapper
-│   │   ├── PlayerCard.jsx              # Reusable player spotlight card
-│   │   ├── PlayerComparison.jsx        # Interactive comparison tool (React state)
-│   │   └── ...                         # ProblemSection, DataSection, etc.
-│   ├── hooks/
-│   │   ├── useInView.js                # IntersectionObserver hook for animations
-│   │   ├── useScrollSpy.js             # Active section tracking
-│   │   └── useCounter.js               # Animated number counting
-│   └── data/
-│       └── players.json                # Player data for comparison tool
-├── public/
-│   ├── assets/                         # Static images (Plotly screenshots)
-│   └── nba_salary_dashboard.html       # Plotly interactive dashboard
-├── part_2.py                           # Python pipeline (data merging, regression)
-├── *.csv                               # Datasets
-├── *.twb / *.pbix                      # Tableau & Power BI workbooks
-└── *.pptx / *.pdf                      # Presentations & proposal
+# Site
+npm ci
+npm run dev
 ```
 
-## Live Dashboards
+Tests:
 
-- [Tableau — Performance Analysis (Project 1)](https://public.tableau.com/app/profile/abhijit.sappidi/viz/Project1SDV/NBAPlayerPerformanceDashboard2024-25)
-- [Tableau — Salary Efficiency (Project 2)](https://public.tableau.com/app/profile/abhijit.sappidi/viz/Project2-1_17762938665760/Dashboard1)
-- [Google Colab Notebook — Full Python Pipeline](https://colab.research.google.com/drive/120LIrDY7E4Rv74QtGQCaO8xlsG3Kqzvd)
+```sh
+python -m unittest discover -s tests -p test_phase2.py -v
+python -m unittest discover -s tests -p test_reference_season.py -v
+```
 
-## Datasets
+The database tests need `SDV_PHASE1_DSN`. See [Phase 1 delivery](docs/phase-1-delivery.md).
 
-| Dataset | Source | Size |
-|---------|--------|------|
-| [NBA Player Stats 2024-25](https://www.kaggle.com/datasets/ratin21/nba-player-stats-2024-25-per-game) | Kaggle (ratin21) | 735 rows × 30+ columns |
-| [NBA Player Salaries 2024-25](https://www.kaggle.com/datasets/ratin21/nba-player-salaries-2024-25) | Kaggle (ratin21) | ~500 rows × 5 columns |
+## Layout
 
-## Methodology
+| Path | Contents |
+|---|---|
+| `phase1.py`, `phase1_sources.py`, `load_phase1.py` | Five-season pipeline and database load |
+| `phase2.py` | Model training and evaluation |
+| `part_2.py` | 2024–25 reference season |
+| `sql/`, `tests/`, `docs/` | Schema, tests and reports |
+| `src/` | React site |
+| `dashboards/`, `data/archive/` | Tableau and Power BI files and data from the original version |
 
-1. **Data Cleaning** — Handled traded players, filtered for statistical significance (≥15 games), standardized positions
-2. **Merging** — Normalized player names, mapped team abbreviations, inner-joined on player + team
-3. **Filtering** — Rotation-level contributors only (≥40 games, ≥20 MPG, ≥$0.5M salary)
-4. **Regression** — Degree-2 polynomial model predicts Expected PER from salary
-5. **Value Metrics** — Efficiency Surplus (Actual PER − Expected PER) and Performance Value Index (PVI)
-6. **Classification** — Players labeled as STEAL, Undervalued, Fair Value, Overpaid, or WAY Overpaid
+## Background
 
----
+The original idea was proposed as a three-person project for CSCE 5320, Scientific Data Visualization, at the University of North Texas. Abhijit Sappidi built the five-season pipeline, the models and the site in this repository.
 
-*CSCE 5320 — Scientific Data Visualization | University of North Texas*
+The first version covered 2024–25 only and scored its model on the same players it was fitted to. It remains on the site as an archive, with [its problems documented](docs/phase-1-repository-audit.md).
+
+## Future work
+
+- Team value using full payrolls and playoff results
+- Contract length, guarantees and years remaining
+- A better model for the highest salaries
+
+## Data sources
+
+[Basketball Reference data via Kaggle](https://www.kaggle.com/datasets/sumitrodatta/nba-aba-baa-stats), [NBA Stats via hoopR](https://github.com/sportsdataverse/hoopR-nba-stats-data), [ESPN salaries](https://www.espn.com/nba/salaries), [2024–25 salaries via Kaggle](https://www.kaggle.com/datasets/ratin21/nba-player-salaries-2024-25). Downloaded data and player-level model outputs are not published here.

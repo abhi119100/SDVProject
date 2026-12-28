@@ -42,7 +42,7 @@ export default function ProblemSection() {
         </div>
 
         <div className="stats-grid">
-          <CounterCard target={590} color="orange" label="Players Analyzed" />
+          <CounterCard target={481} color="orange" label="Players in Source Data" />
           <CounterCard target={32} color="blue" label="Statistical Attributes" />
           <CounterCard target={5} color="green" label="Positions Compared" />
           <div className="stat-card">
