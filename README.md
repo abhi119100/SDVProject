@@ -24,7 +24,7 @@ A cap point is 1% of that season's salary cap.
 3. **Filter:** keep players with at least 60% of games played and a matched salary: 1,479 of 2,867 player seasons.
 4. **Load:** replace the PostgreSQL tables in one transaction after checking row counts.
 5. **Model:** compare each candidate with a median baseline, and choose before looking at the test season.
-6. **Publish:** show aggregate results in a React site on GitHub Pages.
+6. **Publish:** show the results in a React site on GitHub Pages, with pages for the value map, players, model, data and dashboards.
 
 ## Stack
 
@@ -41,6 +41,7 @@ python part_2.py --fetch
 python phase1.py --fetch
 python phase2.py
 python scripts/export_model_results.py
+python scripts/export_value_map.py
 
 # Site
 npm ci
@@ -64,14 +65,14 @@ The database tests need `SDV_PHASE1_DSN`. See [Phase 1 delivery](docs/phase-1-de
 | `phase2.py` | Model training and evaluation |
 | `part_2.py` | 2024–25 reference season |
 | `sql/`, `tests/`, `docs/` | Schema, tests and reports |
-| `src/` | React site |
+| `src/pages/`, `src/components/` | React site, one file per page |
 | `dashboards/`, `data/archive/` | Tableau and Power BI files and data from the original version |
 
 ## Background
 
 The original idea was proposed as a three-person project for CSCE 5320, Scientific Data Visualization, at the University of North Texas. Abhijit Sappidi built the five-season pipeline, the models and the site in this repository.
 
-The first version covered 2024–25 only and scored its model on the same players it was fitted to. It remains on the site as an archive, with [its problems documented](docs/phase-1-repository-audit.md).
+The first version covered 2024–25 only and scored its model on the same players it was fitted to. Its 200-player sample supplies the site's value map, and its Tableau dashboards have their own page, with [its problems documented](docs/phase-1-repository-audit.md).
 
 ## Future work
 
